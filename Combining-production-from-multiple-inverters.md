@@ -1,25 +1,27 @@
-# Combining two Hoymiles HM-1600 inverters
+# Combining production from multiple inverters
 
-This guide creates one sensor for the combined PV production of two Hoymiles HM-1600 inverters.
+This guide creates one sensor for the combined PV production of multiple inverters.
 
 PV Payback Card accepts one entity for each input value. A Template helper combines several production sensors into one cumulative energy sensor.
 
 ```mermaid
 flowchart LR
-  A[Hoymiles HM-1600 1] --> C[Template helper: total production]
-  B[Hoymiles HM-1600 2] --> C
+  A[Inverter 1] --> C[Template helper: total production]
+  B[Inverter 2] --> C
   C --> D[PV Payback Card: production_energy_entity]
   E[Export meter] --> D
 ```
 
 ## Prerequisites
 
-- Both inverters provide a cumulative energy sensor.
-- Both energy sensors use the same unit, such as `kWh`.
-- Both sensors increase over time and do not reset daily.
+- Every inverter provides a cumulative energy sensor.
+- Every energy sensor uses the same unit, such as `kWh`.
+- Every sensor increases over time and does not reset daily.
 - Replace the example entity IDs with your actual entity IDs.
 
-This guide always uses these two example entities:
+## Example: two Hoymiles HM-1600 inverters
+
+The following examples use exactly two Hoymiles HM-1600 inverters:
 
 ```text
 sensor.hoymiles_hm_1600_1_energy_total
@@ -36,7 +38,7 @@ Home Assistant documents the current procedure in its [Template integration docu
 2. Select **Create helper** in the lower-right corner.
 3. Select **Template**.
 4. Select a **Sensor**.
-5. Name the sensor `PV Production Hoymiles HM-1600 Total`.
+5. Name the sensor `PV Production Total`.
 6. Set the unit to `kWh`.
 7. Set the device class to `Energy`.
 8. Set the state class to `Total increasing`.
@@ -107,7 +109,7 @@ The card calculates self-consumption as production minus export.
 
 - Use energy sensors, not power sensors in watts.
 - Do not use counters that reset every day.
-- Use the same unit for both Hoymiles HM-1600 inverters.
+- Use the same unit for every inverter.
 - Use the combined sensor only as `production_energy_entity`.
 - Test the template first in **Developer tools > Template**.
 
